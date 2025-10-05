@@ -21,6 +21,13 @@ export const apiClient = {
       const error = await response
         .json()
         .catch(() => ({ message: "Network error" }));
+      
+      // If there are detailed validation errors, show them
+      if (error.errors && Array.isArray(error.errors)) {
+        const errorMessages = error.errors.map((err: any) => `${err.path || err.param}: ${err.msg}`).join('\n');
+        throw new Error(`${error.message}\n\nDetails:\n${errorMessages}`);
+      }
+      
       throw new Error(error.message || "API request failed");
     }
 
@@ -92,6 +99,26 @@ export const eventAPI = {
 
   // Get organizer's events
   getMyEvents: () => apiClient.get("/api/events/organizer/my-events"),
+};
+
+// Organizer API functions
+export const organizerAPI = {
+  // Get pending payment confirmations
+  getPendingTransactions: () => apiClient.get("/api/organizer/pending-payments"),
+  
+  // Approve payment
+  approvePayment: (transactionId: string) => 
+    apiClient.put(`/api/organizer/payment/${transactionId}/approve`, {}),
+  
+  // Reject payment
+  rejectPayment: (transactionId: string) => 
+    apiClient.put(`/api/organizer/payment/${transactionId}/reject`, {}),
+};
+
+//  Tickets API functions
+export const ticketsAPI = {
+  // Get user's tickets
+  getMyTickets: () => apiClient.get("/api/tickets/my-tickets"),
 };
 
 // Auth API functions

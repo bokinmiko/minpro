@@ -1,4 +1,6 @@
 import { PrismaClient } from "@prisma/client";
+import { calculateFinalPrice } from "../utils/pricing";
+
 const prisma = new PrismaClient();
 
 /**
@@ -9,7 +11,7 @@ export async function createTransaction(
   eventId: string,
   ticketCount: number,
   pointsUsed: number = 0,
-  paymentProof: string,
+  voucherCode?: string,
 ) {
   // Get event info (you may have ticket price in Event model)
   const event = await prisma.event.findUnique({
@@ -18,9 +20,67 @@ export async function createTransaction(
 
   if (!event) throw new Error("Event not found");
   if (ticketCount <= 0) throw new Error("Invalid ticket count");
+  if (event.availableSeats < ticketCount) {
+    throw new Error("Not enough available seats");
+  }
 
-  const totalAmount = event.price * ticketCount - pointsUsed; // adjust for vouchers/coupons if needed
-  if (totalAmount < 0) throw new Error("Total amount cannot be negative");
+  let totalAmount = event.price * ticketCount;
+  let discount = 0;
+
+  // Apply voucher if provided
+  if (voucherCode) {
+    const voucher = await prisma.voucher.findFirst({
+      where: {
+        code: voucherCode,
+        eventId: eventId,
+        startDate: { lte: new Date() },
+        endDate: { gte: new Date() },
+      },
+    });
+
+    if (voucher && voucher.currentUses >= voucher.maxUses) {
+      throw new Error("Voucher usage limit exceeded");
+    }
+
+    if (voucher) {
+      // Use safe price calculation utility
+      const priceCalculation = calculateFinalPrice(
+        totalAmount,
+        voucher.discount,
+        voucher.discountType as "PERCENTAGE" | "FIXED"
+      );
+      
+      discount = priceCalculation.discount;
+      totalAmount = priceCalculation.finalPrice;
+
+      // Increment voucher usage
+      await prisma.voucher.update({
+        where: { id: voucher.id },
+        data: { currentUses: { increment: 1 } },
+      });
+    }
+  }
+
+  // Transaction calculation logging
+  console.log("💰 Transaction calculation:", {
+    eventId: event.id,
+    basePrice: event.price,
+    quantity: ticketCount,
+    subtotal: event.price * ticketCount,
+    voucherDiscount: discount,
+    afterVoucher: totalAmount,
+    pointsUsed,
+    finalAmount: Math.max(0, totalAmount - pointsUsed)
+  });
+
+  // Apply points discount and ensure non-negative total
+  totalAmount = Math.max(0, totalAmount - pointsUsed);
+
+  // Reduce available seats
+  await prisma.event.update({
+    where: { id: eventId },
+    data: { availableSeats: { decrement: ticketCount } },
+  });
 
   const transaction = await prisma.transaction.create({
     data: {
@@ -29,17 +89,86 @@ export async function createTransaction(
       ticketCount,
       pointsUsed,
       totalAmount,
-      paymentProof,
-      status: "WAITING_CONFIRMATION",
-      expiresAt: new Date(Date.now() + 1000 * 60 * 60), // 60 min expiration
+      status: "WAITING_PAYMENT",
+      expiresAt: new Date(Date.now() + 2 * 60 * 60 * 1000), // 2 hours expiration
     },
     include: {
       user: { select: { id: true, name: true, email: true } },
-      event: { select: { id: true, name: true } },
+      event: { select: { id: true, name: true, price: true } },
     },
   });
 
   return transaction;
+}
+
+/**
+ * Get transaction by ID
+ */
+export async function getTransactionById(transactionId: string, userId?: string) {
+  const where: any = { id: transactionId };
+  if (userId) {
+    where.userId = userId;
+  }
+
+  const transaction = await prisma.transaction.findUnique({
+    where,
+    include: {
+      user: { select: { id: true, name: true, email: true } },
+      event: { select: { id: true, name: true, price: true } },
+    },
+  });
+
+  if (!transaction) {
+    throw new Error("Transaction not found");
+  }
+
+  return transaction;
+}
+
+/**
+ * Upload payment proof
+ */
+export async function uploadPaymentProof(
+  transactionId: string,
+  userId: string,
+  file: any,
+) {
+  const transaction = await prisma.transaction.findFirst({
+    where: {
+      id: transactionId,
+      userId: userId,
+      status: "WAITING_PAYMENT",
+    },
+  });
+
+  if (!transaction) {
+    throw new Error("Transaction not found or already processed");
+  }
+
+  // Here you would typically upload the file to a cloud storage service
+  // For now, we'll just store the filename
+  const paymentProofUrl = `uploads/payment-proofs/${file.filename}`;
+
+  const updatedTransaction = await prisma.transaction.update({
+    where: { id: transactionId },
+    data: {
+      paymentProof: paymentProofUrl,
+      status: "WAITING_CONFIRMATION",
+    },
+    include: {
+      user: { select: { id: true, name: true, email: true } },
+      event: { select: { id: true, name: true, price: true, organizerId: true } },
+    },
+  });
+
+  console.log("💳 Payment proof uploaded:", {
+    transactionId,
+    status: "WAITING_CONFIRMATION",
+    event: `${updatedTransaction.event.name} (${updatedTransaction.event.organizerId})`,
+    user: `${updatedTransaction.user.name} (${updatedTransaction.user.email})`
+  });
+
+  return updatedTransaction;
 }
 
 export async function getTransactions(eventId: string) {

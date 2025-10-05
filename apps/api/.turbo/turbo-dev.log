@@ -9,5 +9,530 @@
 [32m[nodemon] starting `ts-node src/server.ts src/server.ts`[39m
 🚀 Server running on port 5000
 📊 Environment: development
-::1 - - [30/Sep/2025:03:18:38 +0000] "GET /api/reviews HTTP/1.1" 401 47 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
-::1 - - [30/Sep/2025:03:18:39 +0000] "GET /api/events?page=1&limit=6 HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+🚀 Starting periodic cleanup job (every 30 minutes)...
+🔄 Starting cleanup of expired transactions...
+📋 Found 0 expired transactions
+✅ No expired transactions to cleanup
+::1 - - [05/Oct/2025:06:15:00 +0000] "GET /api/events?page=1&limit=6 HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:15:13 +0000] "GET /api/admin/expired-transactions HTTP/1.1" 200 29 "-" "curl/8.7.1"
+🔧 Manual cleanup triggered by admin
+🔄 Starting cleanup of expired transactions...
+📋 Found 0 expired transactions
+✅ No expired transactions to cleanup
+::1 - - [05/Oct/2025:06:15:22 +0000] "POST /api/admin/cleanup-expired HTTP/1.1" 200 110 "-" "curl/8.7.1"
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `ts-node src/server.ts src/server.ts`[39m
+🚀 Server running on port 5000
+📊 Environment: development
+🚀 Starting periodic cleanup job (every 30 minutes)...
+🔄 Starting cleanup of expired transactions...
+📋 Found 0 expired transactions
+✅ No expired transactions to cleanup
+::1 - - [05/Oct/2025:06:16:07 +0000] "POST /api/auth/login HTTP/1.1" 200 457 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:16:08 +0000] "GET /api/reviews HTTP/1.1" 200 13 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:16:08 +0000] "GET /api/reviews HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:16:08 +0000] "GET /api/events?page=1&limit=6 HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:16:08 +0000] "GET /api/events?page=1&limit=6 HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:16:14 +0000] "GET /api/events/cmgd9l7300002w3s7d6jsa8h7 HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:16:14 +0000] "GET /api/events/cmgd9l7300002w3s7d6jsa8h7 HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:16:23 +0000] "POST /api/transactions HTTP/1.1" 201 574 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:16:24 +0000] "GET /api/transactions/cmgdb6usu0001z1xq4jdcbdsh HTTP/1.1" 200 576 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:16:24 +0000] "GET /api/transactions/cmgdb6usu0001z1xq4jdcbdsh HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+💳 Payment proof uploaded successfully:
+- Transaction ID: cmgdb6usu0001z1xq4jdcbdsh
+- Status changed to: WAITING_CONFIRMATION
+- Event: adlfhaieuhfaoehfoaiefoiaejf (Organizer: cmgd8sb62000o6ef0h89b8bh6)
+- User: Hylmi Rafif Rabbani (awo@gmail.com)
+::1 - - [05/Oct/2025:06:16:36 +0000] "POST /api/transactions/upload-payment HTTP/1.1" 200 685 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:16:44 +0000] "GET /api/auth/profile HTTP/1.1" 200 223 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:16:44 +0000] "GET /api/auth/profile HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:16:46 +0000] "GET /api/reviews HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:16:46 +0000] "GET /api/events?page=1&limit=6 HTTP/1.1" 200 4180 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:16:46 +0000] "GET /api/reviews HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:16:46 +0000] "GET /api/events?page=1&limit=6 HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:17:03 +0000] "POST /api/auth/login HTTP/1.1" 400 33 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:17:07 +0000] "POST /api/auth/login HTTP/1.1" 400 33 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:17:15 +0000] "POST /api/auth/login HTTP/1.1" 400 33 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:17:46 +0000] "GET /api/events?page=1&limit=6 HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:18:16 +0000] "GET /api/events?page=1&limit=6 HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:18:57 +0000] "POST /api/auth/register HTTP/1.1" 201 442 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:18:59 +0000] "GET /api/events?page=1&limit=6 HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:18:59 +0000] "GET /api/reviews HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:18:59 +0000] "GET /api/events?page=1&limit=6 HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:18:59 +0000] "GET /api/reviews HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+Create event request body: {
+  "name": "jokowi suka bahlil",
+  "description": "ini event jokowi bahlil",
+  "category": "Technology",
+  "location": "Rumah Jokowi",
+  "price": 99999,
+  "totalSeats": 10,
+  "startDate": "2025-10-11T13:19:00.000Z",
+  "endDate": "2025-10-12T13:19:00.000Z",
+  "imageUrl": "/uploads/mgdbbuw5xg93orre8yf.png",
+  "vouchers": [
+    {
+      "code": "jokowi123",
+      "discount": 99,
+      "discountType": "PERCENTAGE",
+      "maxUses": 10,
+      "startDate": "2025-10-04T00:00:00.000Z",
+      "endDate": "2025-10-11T23:59:59.000Z"
+    }
+  ]
+}
+::1 - - [05/Oct/2025:06:20:17 +0000] "POST /api/events HTTP/1.1" 201 880 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:20:20 +0000] "GET /api/auth/profile HTTP/1.1" 200 216 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:20:20 +0000] "GET /api/stats/events?range=week HTTP/1.1" 200 123 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:20:21 +0000] "GET /api/stats/events?range=week HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:20:21 +0000] "GET /api/events/organizer/my-events HTTP/1.1" 200 669 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:20:21 +0000] "GET /api/events/organizer/my-events HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:20:21 +0000] "GET /api/stats/events?range=week HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:20:21 +0000] "GET /api/stats/events?range=week HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:20:24 +0000] "GET /api/auth/profile HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:20:24 +0000] "GET /api/auth/profile HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:20:32 +0000] "GET /api/events?page=1&limit=6 HTTP/1.1" 200 4198 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:20:32 +0000] "GET /api/events?page=1&limit=6 HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:20:58 +0000] "POST /api/auth/register HTTP/1.1" 201 439 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:21:00 +0000] "GET /api/events?page=1&limit=6 HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:21:00 +0000] "GET /api/reviews HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:21:00 +0000] "GET /api/events?page=1&limit=6 HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:21:00 +0000] "GET /api/reviews HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:21:05 +0000] "GET /api/events/cmgdbbv0n0005z1xqht0kvqyu HTTP/1.1" 200 872 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:21:05 +0000] "GET /api/events/cmgdbbv0n0005z1xqht0kvqyu HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:21:15 +0000] "POST /api/transactions HTTP/1.1" 201 561 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:21:16 +0000] "GET /api/transactions/cmgdbd4bc0009z1xqedejgmsm HTTP/1.1" 200 563 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:21:16 +0000] "GET /api/transactions/cmgdbd4bc0009z1xqedejgmsm HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+💳 Payment proof uploaded successfully:
+- Transaction ID: cmgdbd4bc0009z1xqedejgmsm
+- Status changed to: WAITING_CONFIRMATION
+- Event: jokowi suka bahlil (Organizer: cmgdba5mc0002z1xqk8c4amwn)
+- User: Hylmi Evan Alam (inm@gmail.com)
+::1 - - [05/Oct/2025:06:21:22 +0000] "POST /api/transactions/upload-payment HTTP/1.1" 200 672 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:21:26 +0000] "GET /api/auth/profile HTTP/1.1" 200 215 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:21:26 +0000] "GET /api/auth/profile HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:21:28 +0000] "GET /api/reviews HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:21:28 +0000] "GET /api/reviews HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:21:28 +0000] "GET /api/events?page=1&limit=6 HTTP/1.1" 200 4197 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:21:28 +0000] "GET /api/events?page=1&limit=6 HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:21:29 +0000] "GET /api/auth/profile HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:21:29 +0000] "GET /api/auth/profile HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:21:30 +0000] "GET /api/tickets/my-tickets HTTP/1.1" 200 14 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:21:30 +0000] "GET /api/tickets/my-tickets HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:21:31 +0000] "GET /api/events?page=1&limit=6 HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:21:32 +0000] "GET /api/events?page=1&limit=6 HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:21:43 +0000] "POST /api/auth/login HTTP/1.1" 200 452 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:21:44 +0000] "GET /api/events?page=1&limit=6 HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:21:44 +0000] "GET /api/reviews HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:21:44 +0000] "GET /api/reviews HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:21:44 +0000] "GET /api/events?page=1&limit=6 HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:21:45 +0000] "GET /api/auth/profile HTTP/1.1" 200 216 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:21:45 +0000] "GET /api/auth/profile HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:21:46 +0000] "GET /api/stats/events?range=week HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:21:46 +0000] "GET /api/events/organizer/my-events HTTP/1.1" 200 668 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:21:46 +0000] "GET /api/stats/events?range=week HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:21:46 +0000] "GET /api/events/organizer/my-events HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:21:46 +0000] "GET /api/stats/events?range=week HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:21:46 +0000] "GET /api/stats/events?range=week HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+🔍 Fetching pending transactions for organizer: cmgdba5mc0002z1xqk8c4amwn
+📊 All WAITING_CONFIRMATION transactions: [33m2[39m
+- Transaction cmgdb6usu0001z1xq4jdcbdsh: Event adlfhaieuhfaoehfoaiefoiaejf (Organizer: cmgd8sb62000o6ef0h89b8bh6)
+- Transaction cmgdbd4bc0009z1xqedejgmsm: Event jokowi suka bahlil (Organizer: cmgdba5mc0002z1xqk8c4amwn)
+🎯 Organizer's events: [ { id: [32m'cmgdbbv0n0005z1xqht0kvqyu'[39m, name: [32m'jokowi suka bahlil'[39m } ]
+✅ Found matching transactions for organizer: [33m1[39m
+::1 - - [05/Oct/2025:06:21:47 +0000] "GET /api/organizer/pending-payments HTTP/1.1" 200 519 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+🔍 Fetching pending transactions for organizer: cmgdba5mc0002z1xqk8c4amwn
+📊 All WAITING_CONFIRMATION transactions: [33m2[39m
+- Transaction cmgdb6usu0001z1xq4jdcbdsh: Event adlfhaieuhfaoehfoaiefoiaejf (Organizer: cmgd8sb62000o6ef0h89b8bh6)
+- Transaction cmgdbd4bc0009z1xqedejgmsm: Event jokowi suka bahlil (Organizer: cmgdba5mc0002z1xqk8c4amwn)
+🎯 Organizer's events: [ { id: [32m'cmgdbbv0n0005z1xqht0kvqyu'[39m, name: [32m'jokowi suka bahlil'[39m } ]
+✅ Found matching transactions for organizer: [33m1[39m
+::1 - - [05/Oct/2025:06:21:47 +0000] "GET /api/organizer/pending-payments HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:21:48 +0000] "GET /uploads/payment-proofs/paymentProof-1759645282183-536898018.png HTTP/1.1" 200 344182 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:21:50 +0000] "GET /uploads/payment-proofs/paymentProof-1759645282183-536898018.png HTTP/1.1" 200 344182 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:21:50 +0000] "GET /favicon.ico HTTP/1.1" 404 29 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:21:54 +0000] "PUT /api/organizer/payment/cmgdbd4bc0009z1xqedejgmsm/approve HTTP/1.1" 200 734 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:21:56 +0000] "GET /api/events?page=1&limit=6 HTTP/1.1" 200 4197 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:21:56 +0000] "GET /api/events?page=1&limit=6 HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:22:09 +0000] "POST /api/auth/login HTTP/1.1" 400 33 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:22:29 +0000] "POST /api/auth/login HTTP/1.1" 200 449 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:22:29 +0000] "GET /api/events?page=1&limit=6 HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:22:29 +0000] "GET /api/reviews HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:22:29 +0000] "GET /api/events?page=1&limit=6 HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:22:29 +0000] "GET /api/reviews HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:22:32 +0000] "GET /api/auth/profile HTTP/1.1" 200 215 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:22:32 +0000] "GET /api/auth/profile HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:22:34 +0000] "GET /api/tickets/my-tickets HTTP/1.1" 200 600 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:22:34 +0000] "GET /api/tickets/my-tickets HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:22:41 +0000] "GET /api/events?page=1&limit=6 HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:22:41 +0000] "GET /api/events?page=1&limit=6 HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:22:55 +0000] "POST /api/auth/login HTTP/1.1" 400 33 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:23:22 +0000] "POST /api/auth/register HTTP/1.1" 201 458 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:23:23 +0000] "GET /api/events?page=1&limit=6 HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:23:23 +0000] "GET /api/reviews HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:23:23 +0000] "GET /api/events?page=1&limit=6 HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:23:23 +0000] "GET /api/reviews HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:23:40 +0000] "POST /api/auth/login HTTP/1.1" 200 453 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:23:40 +0000] "GET /api/events?page=1&limit=6 HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:23:40 +0000] "GET /api/reviews HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:23:40 +0000] "GET /api/events?page=1&limit=6 HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:23:40 +0000] "GET /api/reviews HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:23:43 +0000] "GET /api/auth/profile HTTP/1.1" 200 219 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:23:43 +0000] "GET /api/auth/profile HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:23:44 +0000] "GET /api/tickets/my-tickets HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:23:44 +0000] "GET /api/tickets/my-tickets HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:23:51 +0000] "GET /api/reviews HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:23:51 +0000] "GET /api/events?page=1&limit=6 HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:23:51 +0000] "GET /api/reviews HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:23:51 +0000] "GET /api/events?page=1&limit=6 HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:23:53 +0000] "GET /api/events/cmgdbbv0n0005z1xqht0kvqyu HTTP/1.1" 200 871 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:23:54 +0000] "GET /api/events/cmgdbbv0n0005z1xqht0kvqyu HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+🔥 VOUCHER ROUTE HIT - /vouchers/validate
+🔥 Request method: POST
+🔥 Request path: /validate
+🔥 Request body: {
+  eventId: [32m'cmgdbbv0n0005z1xqht0kvqyu'[39m,
+  code: [32m'jokowi123'[39m,
+  totalAmount: [33m99999[39m
+}
+Validate voucher request body: {
+  "eventId": "cmgdbbv0n0005z1xqht0kvqyu",
+  "code": "jokowi123",
+  "totalAmount": 99999
+}
+Voucher search result (event-specific): {
+  id: [32m'cmgdbbv1t0006z1xq4brovpfb'[39m,
+  eventId: [32m'cmgdbbv0n0005z1xqht0kvqyu'[39m,
+  code: [32m'jokowi123'[39m,
+  discount: [33m99[39m,
+  discountType: [32m'PERCENTAGE'[39m,
+  maxUses: [33m10[39m,
+  currentUses: [33m0[39m,
+  startDate: [35m2025-10-04T00:00:00.000Z[39m,
+  endDate: [35m2025-10-11T23:59:59.000Z[39m,
+  createdAt: [35m2025-10-05T06:20:17.009Z[39m
+}
+::1 - - [05/Oct/2025:06:24:06 +0000] "POST /api/vouchers/validate HTTP/1.1" 200 165 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:24:13 +0000] "POST /api/transactions HTTP/1.1" 400 43 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:24:31 +0000] "GET /api/events/cmgdbbv0n0005z1xqht0kvqyu HTTP/1.1" 200 871 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:24:40 +0000] "POST /api/transactions HTTP/1.1" 201 565 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:24:40 +0000] "GET /api/transactions/cmgdbhhub000iz1xqmw5l594i HTTP/1.1" 200 567 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:24:40 +0000] "GET /api/transactions/cmgdbhhub000iz1xqmw5l594i HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+💳 Payment proof uploaded successfully:
+- Transaction ID: cmgdbhhub000iz1xqmw5l594i
+- Status changed to: WAITING_CONFIRMATION
+- Event: jokowi suka bahlil (Organizer: cmgdba5mc0002z1xqk8c4amwn)
+- User: Hylmi Evan Alam (inm@gmail.com)
+::1 - - [05/Oct/2025:06:24:44 +0000] "POST /api/transactions/upload-payment HTTP/1.1" 200 676 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:24:47 +0000] "GET /api/auth/profile HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:24:47 +0000] "GET /api/auth/profile HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:24:48 +0000] "GET /api/reviews HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:24:48 +0000] "GET /api/events?page=1&limit=6 HTTP/1.1" 200 4197 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:24:48 +0000] "GET /api/reviews HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:24:49 +0000] "GET /api/events?page=1&limit=6 HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `ts-node src/server.ts src/server.ts`[39m
+🚀 Server running on port 5000
+📊 Environment: development
+🚀 Starting periodic cleanup job (every 30 minutes)...
+🔄 Starting cleanup of expired transactions...
+📋 Found 0 expired transactions
+✅ No expired transactions to cleanup
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `ts-node src/server.ts src/server.ts`[39m
+🚀 Server running on port 5000
+📊 Environment: development
+🚀 Starting periodic cleanup job (every 30 minutes)...
+🔄 Starting cleanup of expired transactions...
+📋 Found 0 expired transactions
+✅ No expired transactions to cleanup
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `ts-node src/server.ts src/server.ts`[39m
+🚀 Server running on port 5000
+📊 Environment: development
+🚀 Starting periodic cleanup job (every 30 minutes)...
+🔄 Starting cleanup of expired transactions...
+📋 Found 0 expired transactions
+✅ No expired transactions to cleanup
+::1 - - [05/Oct/2025:06:28:51 +0000] "POST /api/auth/login HTTP/1.1" 400 33 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:28:54 +0000] "POST /api/auth/login HTTP/1.1" 400 33 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:29:50 +0000] "GET /api/events?page=1&limit=6 HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:29:57 +0000] "POST /api/auth/login HTTP/1.1" 200 453 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:29:58 +0000] "GET /api/events?page=1&limit=6 HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:29:58 +0000] "GET /api/events?page=1&limit=6 HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:29:58 +0000] "GET /api/reviews HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:29:58 +0000] "GET /api/reviews HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:29:59 +0000] "GET /api/events/cmgd9l7300002w3s7d6jsa8h7 HTTP/1.1" 200 600 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:29:59 +0000] "GET /api/events/cmgd9l7300002w3s7d6jsa8h7 HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+🔥 VOUCHER ROUTE HIT - /vouchers/validate
+🔥 Request method: POST
+🔥 Request path: /validate
+🔥 Request body: {
+  eventId: [32m'cmgd9l7300002w3s7d6jsa8h7'[39m,
+  code: [32m'jokowi123'[39m,
+  totalAmount: [33m11111[39m
+}
+Validate voucher request body: {
+  "eventId": "cmgd9l7300002w3s7d6jsa8h7",
+  "code": "jokowi123",
+  "totalAmount": 11111
+}
+Voucher search result (event-specific): [1mnull[22m
+Voucher search result (global): {
+  id: [32m'cmgdbbv1t0006z1xq4brovpfb'[39m,
+  eventId: [32m'cmgdbbv0n0005z1xqht0kvqyu'[39m,
+  code: [32m'jokowi123'[39m,
+  discount: [33m99[39m,
+  discountType: [32m'PERCENTAGE'[39m,
+  maxUses: [33m10[39m,
+  currentUses: [33m1[39m,
+  startDate: [35m2025-10-04T00:00:00.000Z[39m,
+  endDate: [35m2025-10-11T23:59:59.000Z[39m,
+  createdAt: [35m2025-10-05T06:20:17.009Z[39m
+}
+::1 - - [05/Oct/2025:06:30:06 +0000] "POST /api/vouchers/validate HTTP/1.1" 200 167 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:30:09 +0000] "POST /api/transactions HTTP/1.1" 201 573 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:30:09 +0000] "GET /api/transactions/cmgdbojsn0001h81tqnqb6sqr HTTP/1.1" 200 575 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:30:10 +0000] "GET /api/transactions/cmgdbojsn0001h81tqnqb6sqr HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:30:19 +0000] "GET /api/events/cmgd9l7300002w3s7d6jsa8h7 HTTP/1.1" 200 599 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:30:19 +0000] "GET /api/events/cmgd9l7300002w3s7d6jsa8h7 HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+🔥 VOUCHER ROUTE HIT - /vouchers/validate
+🔥 Request method: POST
+🔥 Request path: /validate
+🔥 Request body: {
+  eventId: [32m'cmgd9l7300002w3s7d6jsa8h7'[39m,
+  code: [32m'jokowi123'[39m,
+  totalAmount: [33m11111[39m
+}
+Validate voucher request body: {
+  "eventId": "cmgd9l7300002w3s7d6jsa8h7",
+  "code": "jokowi123",
+  "totalAmount": 11111
+}
+Voucher search result (event-specific): [1mnull[22m
+Voucher search result (global): {
+  id: [32m'cmgdbbv1t0006z1xq4brovpfb'[39m,
+  eventId: [32m'cmgdbbv0n0005z1xqht0kvqyu'[39m,
+  code: [32m'jokowi123'[39m,
+  discount: [33m99[39m,
+  discountType: [32m'PERCENTAGE'[39m,
+  maxUses: [33m10[39m,
+  currentUses: [33m1[39m,
+  startDate: [35m2025-10-04T00:00:00.000Z[39m,
+  endDate: [35m2025-10-11T23:59:59.000Z[39m,
+  createdAt: [35m2025-10-05T06:20:17.009Z[39m
+}
+::1 - - [05/Oct/2025:06:30:26 +0000] "POST /api/vouchers/validate HTTP/1.1" 200 167 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:30:41 +0000] "POST /api/transactions HTTP/1.1" 201 573 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:30:42 +0000] "GET /api/transactions/cmgdbp9200003h81tgczmspdm HTTP/1.1" 200 575 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:30:42 +0000] "GET /api/transactions/cmgdbp9200003h81tgczmspdm HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `ts-node src/server.ts src/server.ts`[39m
+🚀 Server running on port 5000
+📊 Environment: development
+🚀 Starting periodic cleanup job (every 30 minutes)...
+🔄 Starting cleanup of expired transactions...
+📋 Found 0 expired transactions
+✅ No expired transactions to cleanup
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `ts-node src/server.ts src/server.ts`[39m
+🚀 Server running on port 5000
+📊 Environment: development
+🚀 Starting periodic cleanup job (every 30 minutes)...
+🔄 Starting cleanup of expired transactions...
+📋 Found 0 expired transactions
+✅ No expired transactions to cleanup
+::1 - - [05/Oct/2025:06:36:52 +0000] "GET /api/events?page=1&limit=6 HTTP/1.1" 200 4196 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:36:56 +0000] "GET /api/events/cmgd9l7300002w3s7d6jsa8h7 HTTP/1.1" 200 599 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:36:56 +0000] "GET /api/events/cmgd9l7300002w3s7d6jsa8h7 HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:37:13 +0000] "GET /api/events?page=1&limit=6 HTTP/1.1" 200 4196 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:37:13 +0000] "GET /api/events?page=1&limit=6 HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:37:14 +0000] "GET /api/reviews HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:37:14 +0000] "GET /api/reviews HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:37:15 +0000] "GET /api/events/cmgdbbv0n0005z1xqht0kvqyu HTTP/1.1" 200 871 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:37:16 +0000] "GET /api/events/cmgdbbv0n0005z1xqht0kvqyu HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+🔥 VOUCHER ROUTE HIT - /vouchers/validate
+🔥 Request method: POST
+🔥 Request path: /validate
+🔥 Request body: {
+  eventId: [32m'cmgdbbv0n0005z1xqht0kvqyu'[39m,
+  code: [32m'jokowi123'[39m,
+  totalAmount: [33m99999[39m
+}
+Validate voucher request body: {
+  "eventId": "cmgdbbv0n0005z1xqht0kvqyu",
+  "code": "jokowi123",
+  "totalAmount": 99999
+}
+Voucher search result (event-specific): {
+  id: [32m'cmgdbbv1t0006z1xq4brovpfb'[39m,
+  eventId: [32m'cmgdbbv0n0005z1xqht0kvqyu'[39m,
+  code: [32m'jokowi123'[39m,
+  discount: [33m99[39m,
+  discountType: [32m'PERCENTAGE'[39m,
+  maxUses: [33m10[39m,
+  currentUses: [33m1[39m,
+  startDate: [35m2025-10-04T00:00:00.000Z[39m,
+  endDate: [35m2025-10-11T23:59:59.000Z[39m,
+  createdAt: [35m2025-10-05T06:20:17.009Z[39m
+}
+::1 - - [05/Oct/2025:06:37:23 +0000] "POST /api/vouchers/validate HTTP/1.1" 200 165 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+💰 Price calculation breakdown:
+- Base price: [33m99999[39m
+- Quantity: [33m1[39m
+- Subtotal: [33m99999[39m
+- Voucher discount: [33m98999[39m
+- Total after voucher: [33m1000[39m
+- Points used: [33m10000[39m
+- Total after points: [33m-9000[39m
+- Total was negative, setting to 0
+- Final total amount: [33m0[39m
+::1 - - [05/Oct/2025:06:37:28 +0000] "POST /api/transactions HTTP/1.1" 201 561 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:37:28 +0000] "GET /api/transactions/cmgdbxywz0001s9z86eiwopqc HTTP/1.1" 200 563 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:37:29 +0000] "GET /api/transactions/cmgdbxywz0001s9z86eiwopqc HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:37:32 +0000] "GET /api/events/cmgdbbv0n0005z1xqht0kvqyu HTTP/1.1" 200 871 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:37:32 +0000] "GET /api/events/cmgdbbv0n0005z1xqht0kvqyu HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:37:38 +0000] "GET /api/events/cmgdbbv0n0005z1xqht0kvqyu HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:37:39 +0000] "GET /api/reviews HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:37:39 +0000] "GET /api/events?page=1&limit=6 HTTP/1.1" 200 4196 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:37:50 +0000] "GET /api/events/cmgdbbv0n0005z1xqht0kvqyu HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:37:50 +0000] "GET /api/events/cmgdbbv0n0005z1xqht0kvqyu HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+🔥 VOUCHER ROUTE HIT - /vouchers/validate
+🔥 Request method: POST
+🔥 Request path: /validate
+🔥 Request body: {
+  eventId: [32m'cmgdbbv0n0005z1xqht0kvqyu'[39m,
+  code: [32m'jokowi123'[39m,
+  totalAmount: [33m99999[39m
+}
+Validate voucher request body: {
+  "eventId": "cmgdbbv0n0005z1xqht0kvqyu",
+  "code": "jokowi123",
+  "totalAmount": 99999
+}
+Voucher search result (event-specific): {
+  id: [32m'cmgdbbv1t0006z1xq4brovpfb'[39m,
+  eventId: [32m'cmgdbbv0n0005z1xqht0kvqyu'[39m,
+  code: [32m'jokowi123'[39m,
+  discount: [33m99[39m,
+  discountType: [32m'PERCENTAGE'[39m,
+  maxUses: [33m10[39m,
+  currentUses: [33m2[39m,
+  startDate: [35m2025-10-04T00:00:00.000Z[39m,
+  endDate: [35m2025-10-11T23:59:59.000Z[39m,
+  createdAt: [35m2025-10-05T06:20:17.009Z[39m
+}
+::1 - - [05/Oct/2025:06:37:56 +0000] "POST /api/vouchers/validate HTTP/1.1" 200 165 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+💰 Price calculation breakdown:
+- Base price: [33m99999[39m
+- Quantity: [33m1[39m
+- Subtotal: [33m99999[39m
+- Voucher discount: [33m98999[39m
+- Total after voucher: [33m1000[39m
+- Points used: [33m10000[39m
+- Total after points: [33m-9000[39m
+- Total was negative, setting to 0
+- Final total amount: [33m0[39m
+::1 - - [05/Oct/2025:06:37:59 +0000] "POST /api/transactions HTTP/1.1" 201 561 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:37:59 +0000] "GET /api/transactions/cmgdbymkw0003s9z8atotcn7w HTTP/1.1" 200 563 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:37:59 +0000] "GET /api/transactions/cmgdbymkw0003s9z8atotcn7w HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:38:04 +0000] "GET /api/events?page=1&limit=6 HTTP/1.1" 200 4196 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:38:04 +0000] "GET /api/events?page=1&limit=6 HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:38:18 +0000] "POST /api/auth/login HTTP/1.1" 400 33 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:38:32 +0000] "GET /api/events?page=1&limit=6 HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:39:13 +0000] "POST /api/auth/register HTTP/1.1" 201 451 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:39:14 +0000] "GET /api/events?page=1&limit=6 HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:39:14 +0000] "GET /api/reviews HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:39:14 +0000] "GET /api/reviews HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:39:14 +0000] "GET /api/events?page=1&limit=6 HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:39:29 +0000] "GET /api/events?page=1&limit=6 HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:39:29 +0000] "GET /api/events?page=1&limit=6 HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:40:00 +0000] "POST /api/auth/register HTTP/1.1" 201 445 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:40:02 +0000] "GET /api/events?page=1&limit=6 HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:40:02 +0000] "GET /api/reviews HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:40:02 +0000] "GET /api/reviews HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+::1 - - [05/Oct/2025:06:40:02 +0000] "GET /api/events?page=1&limit=6 HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+🔄 Starting cleanup of expired transactions...
+📋 Found 0 expired transactions
+✅ No expired transactions to cleanup
+🔄 Starting cleanup of expired transactions...
+📋 Found 0 expired transactions
+✅ No expired transactions to cleanup
+🔄 Starting cleanup of expired transactions...
+📋 Found 0 expired transactions
+✅ No expired transactions to cleanup
+🔄 Starting cleanup of expired transactions...
+📋 Found 4 expired transactions
+✅ Expired transaction cmgdbojsn0001h81tqnqb6sqr - restored 1 seats and 10000 points
+✅ Expired transaction cmgdbp9200003h81tgczmspdm - restored 1 seats and 10000 points
+✅ Expired transaction cmgdbxywz0001s9z86eiwopqc - restored 1 seats and 10000 points
+✅ Expired transaction cmgdbymkw0003s9z8atotcn7w - restored 1 seats and 10000 points
+🎯 Cleanup completed: 4 transactions expired, 4 seats restored
+🔄 Starting cleanup of expired transactions...
+📋 Found 0 expired transactions
+✅ No expired transactions to cleanup
+🔄 Starting cleanup of expired transactions...
+📋 Found 0 expired transactions
+✅ No expired transactions to cleanup
+🔄 Starting cleanup of expired transactions...
+📋 Found 0 expired transactions
+✅ No expired transactions to cleanup
+🔄 Starting cleanup of expired transactions...
+📋 Found 0 expired transactions
+✅ No expired transactions to cleanup
+🔄 Starting cleanup of expired transactions...
+📋 Found 0 expired transactions
+✅ No expired transactions to cleanup
+🔄 Starting cleanup of expired transactions...
+📋 Found 0 expired transactions
+✅ No expired transactions to cleanup
+🔄 Starting cleanup of expired transactions...
+📋 Found 0 expired transactions
+✅ No expired transactions to cleanup
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `ts-node src/server.ts src/server.ts`[39m
+🚀 Server running on port 5000
+📊 Environment: development
+🚀 Starting periodic cleanup job (every 30 minutes)...
+🔄 Starting cleanup of expired transactions...
+📋 Found 0 expired transactions
+✅ No expired transactions to cleanup
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `ts-node src/server.ts src/server.ts`[39m
+🚀 Server running on port 5000
+📊 Environment: development
+🚀 Starting periodic cleanup job (every 30 minutes)...
+🔄 Starting cleanup of expired transactions...
+📋 Found 0 expired transactions
+✅ No expired transactions to cleanup
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `ts-node src/server.ts src/server.ts`[39m
+🚀 Server running on port 5000
+📊 Environment: development
+🚀 Starting periodic cleanup job (every 30 minutes)...
+🔄 Starting cleanup of expired transactions...
+📋 Cleanup scan: 0 expired transactions found
+✅ Cleanup complete: No expired transactions
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `ts-node src/server.ts src/server.ts`[39m
+🚀 Server running on port 5000
+📊 Environment: development
+🚀 Starting periodic cleanup job (every 30 minutes)...
+🔄 Starting cleanup of expired transactions...
+📋 Cleanup scan: 0 expired transactions found
+✅ Cleanup complete: No expired transactions
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `ts-node src/server.ts src/server.ts`[39m
+🚀 Server running on port 5000
+📊 Environment: development
+🚀 Starting periodic cleanup job (every 30 minutes)...
+🔄 Starting cleanup of expired transactions...
+📋 Cleanup scan: 0 expired transactions found
+✅ Cleanup complete: No expired transactions

@@ -38,6 +38,7 @@ interface EventFormData {
   totalSeats: string;
   price: string;
   imageUrl: string;
+  imageFile: File | null;
   isPreview: boolean;
 }
 
@@ -67,6 +68,7 @@ const EventCreateDashboard: React.FC = () => {
     totalSeats: "",
     price: "",
     imageUrl: "",
+    imageFile: null,
     isPreview: false,
   });
 
@@ -99,7 +101,88 @@ const EventCreateDashboard: React.FC = () => {
     >,
   ) => {
     const { name, value } = e.target;
+    
+    // Real-time validation for dates
+    if (name === 'startDate' || name === 'endDate') {
+      const { currentDate } = getCurrentDateTime();
+      
+      if (name === 'startDate' && value < currentDate) {
+        alert('Start date cannot be in the past');
+        return;
+      }
+      
+      if (name === 'endDate' && formData.startDate && value < formData.startDate) {
+        alert('End date cannot be before start date');
+        return;
+      }
+    }
+    
     setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      // Check if file is image
+      if (!file.type.startsWith('image/')) {
+        alert('Please select an image file');
+        return;
+      }
+      
+      // Check file size (max 5MB)
+      if (file.size > 5 * 1024 * 1024) {
+        alert('File size must be less than 5MB');
+        return;
+      }
+
+      setFormData((prev) => ({ 
+        ...prev, 
+        imageFile: file,
+        imageUrl: URL.createObjectURL(file)
+      }));
+    }
+  };
+
+  const removeImage = () => {
+    setFormData((prev) => ({ 
+      ...prev, 
+      imageFile: null,
+      imageUrl: ""
+    }));
+  };
+
+  // Get current date and time for validation
+  const getCurrentDateTime = () => {
+    const now = new Date();
+    const currentDate = now.toISOString().split('T')[0];
+    const currentTime = now.toTimeString().slice(0, 5);
+    return { currentDate, currentTime };
+  };
+
+  const validateDateTime = () => {
+    const { currentDate, currentTime } = getCurrentDateTime();
+    
+    // Check if start date is in the past
+    if (formData.startDate < currentDate) {
+      return { isValid: false, message: "Start date cannot be in the past" };
+    }
+    
+    // Check if start date is today but time is in the past
+    if (formData.startDate === currentDate && formData.startTime < currentTime) {
+      return { isValid: false, message: "Start time cannot be in the past for today's date" };
+    }
+    
+    // Check if end date is before start date
+    if (formData.endDate < formData.startDate) {
+      return { isValid: false, message: "End date cannot be before start date" };
+    }
+    
+    // Check if end date is same as start date but end time is before start time
+    if (formData.endDate === formData.startDate && formData.endTime <= formData.startTime) {
+      return { isValid: false, message: "End time must be after start time for the same date" };
+    }
+    
+    return { isValid: true, message: "" };
   };
 
   const handleVoucherChange = (
@@ -110,17 +193,55 @@ const EventCreateDashboard: React.FC = () => {
   };
 
   const addVoucher = () => {
-    if (currentVoucher.code && currentVoucher.discount) {
-      setVouchers((prev) => [...prev, { ...currentVoucher, id: Date.now() }]);
-      setCurrentVoucher({
-        code: "",
-        discount: "",
-        discountType: "PERCENTAGE",
-        maxUses: "",
-        startDate: "",
-        endDate: "",
-      });
+    // Validate voucher fields
+    if (!currentVoucher.code.trim()) {
+      alert("Voucher code is required");
+      return;
     }
+    
+    if (!currentVoucher.discount || parseInt(currentVoucher.discount) <= 0) {
+      alert("Voucher discount must be greater than 0");
+      return;
+    }
+    
+    if (currentVoucher.discountType === "PERCENTAGE" && parseInt(currentVoucher.discount) > 100) {
+      alert("Percentage discount cannot be more than 100%");
+      return;
+    }
+    
+    if (!currentVoucher.maxUses || parseInt(currentVoucher.maxUses) <= 0) {
+      alert("Max uses must be greater than 0");
+      return;
+    }
+    
+    if (!currentVoucher.startDate || !currentVoucher.endDate) {
+      alert("Start and end dates are required");
+      return;
+    }
+    
+    if (new Date(currentVoucher.startDate) >= new Date(currentVoucher.endDate)) {
+      alert("End date must be after start date");
+      return;
+    }
+    
+    // Note: Voucher dates can be flexible - allow past, present, or future dates
+    
+    // Check for duplicate codes
+    const existingCodes = vouchers.map(v => v.code.trim().toUpperCase());
+    if (existingCodes.includes(currentVoucher.code.trim().toUpperCase())) {
+      alert("Voucher code already exists");
+      return;
+    }
+
+    setVouchers((prev) => [...prev, { ...currentVoucher, id: Date.now() }]);
+    setCurrentVoucher({
+      code: "",
+      discount: "",
+      discountType: "PERCENTAGE",
+      maxUses: "",
+      startDate: "",
+      endDate: "",
+    });
   };
 
   const removeVoucher = (id: number) => {
@@ -146,8 +267,91 @@ const EventCreateDashboard: React.FC = () => {
         return;
       }
 
+      // Validate date and time
+      const dateTimeValidation = validateDateTime();
+      if (!dateTimeValidation.isValid) {
+        alert(dateTimeValidation.message);
+        return;
+      }
+
+      // Validate vouchers if any
+      if (vouchers.length > 0) {
+        for (const voucher of vouchers) {
+          if (!voucher.code.trim()) {
+            alert("Voucher code cannot be empty");
+            return;
+          }
+          if (!voucher.discount || parseInt(voucher.discount) <= 0) {
+            alert("Voucher discount must be greater than 0");
+            return;
+          }
+          if (voucher.discountType === "PERCENTAGE" && parseInt(voucher.discount) > 100) {
+            alert("Percentage discount cannot be more than 100%");
+            return;
+          }
+          if (!voucher.maxUses || parseInt(voucher.maxUses) <= 0) {
+            alert("Voucher max uses must be greater than 0");
+            return;
+          }
+          if (!voucher.startDate || !voucher.endDate) {
+            alert("Voucher start and end dates are required");
+            return;
+          }
+          if (new Date(voucher.startDate) >= new Date(voucher.endDate)) {
+            alert("Voucher end date must be after start date");
+            return;
+          }
+          // Note: Allow flexible voucher dates - can be past, present, or future
+        }
+
+        // Check for duplicate voucher codes
+        const voucherCodes = vouchers.map(v => v.code.trim().toUpperCase());
+        const uniqueCodes = new Set(voucherCodes);
+        if (voucherCodes.length !== uniqueCodes.size) {
+          alert("Voucher codes must be unique");
+          return;
+        }
+      }
+
       const priceNum = Number(formData.price) || 0;
       const totalSeatsNum = Number(formData.totalSeats) || 0;
+
+      let imageUrl: string | undefined = formData.imageUrl;
+
+      // Upload image file if provided
+      if (formData.imageFile) {
+        const formDataImg = new FormData();
+        formDataImg.append('image', formData.imageFile);
+        
+        try {
+          // You'll need to create an image upload API endpoint
+          const imageResponse = await fetch('/api/upload-image', {
+            method: 'POST',
+            body: formDataImg,
+          });
+          
+          if (imageResponse.ok) {
+            const imageData = await imageResponse.json();
+            imageUrl = imageData.imageUrl;
+          } else {
+            throw new Error('Failed to upload image');
+          }
+        } catch (uploadError) {
+          console.error('Image upload failed:', uploadError);
+          alert('Image upload failed. Event will be created without image.');
+          imageUrl = undefined;
+        }
+      }
+
+      // Prepare vouchers data
+      const vouchersData = vouchers.map((voucher) => ({
+        code: voucher.code,
+        discount: parseInt(voucher.discount),
+        discountType: voucher.discountType,
+        maxUses: parseInt(voucher.maxUses),
+        startDate: `${voucher.startDate}T00:00:00.000Z`,
+        endDate: `${voucher.endDate}T23:59:59.000Z`,
+      }));
 
       const eventData = {
         name: formData.name,
@@ -158,7 +362,8 @@ const EventCreateDashboard: React.FC = () => {
         totalSeats: totalSeatsNum,
         startDate: `${formData.startDate}T${formData.startTime}:00.000Z`,
         endDate: `${formData.endDate}T${formData.endTime}:00.000Z`,
-        imageUrl: formData.imageUrl || undefined,
+        imageUrl: imageUrl || undefined,
+        vouchers: vouchersData.length > 0 ? vouchersData : [],
       };
 
       // Import eventAPI at the top of the file
@@ -283,17 +488,69 @@ const EventCreateDashboard: React.FC = () => {
 
                 <div>
                   <label className="block text-sm font-medium mb-2">
-                    Cover Image URL
+                    Cover Image
                   </label>
+                  
+                  {/* Image Upload Option */}
+                  <div className="mb-4">
+                    <div className="flex items-center justify-center w-full">
+                      <label className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-gray-300 rounded-lg cursor-pointer bg-gray-50 hover:bg-gray-100">
+                        <div className="flex flex-col items-center justify-center pt-5 pb-6">
+                          <ImageIcon className="w-8 h-8 mb-2 text-gray-500" />
+                          <p className="mb-2 text-sm text-gray-500">
+                            <span className="font-semibold">Click to upload</span> or drag and drop
+                          </p>
+                          <p className="text-xs text-gray-500">PNG, JPG, GIF up to 5MB</p>
+                        </div>
+                        <input 
+                          type="file" 
+                          className="hidden" 
+                          accept="image/*"
+                          onChange={handleFileChange}
+                        />
+                      </label>
+                    </div>
+                    
+                    {/* Image Preview */}
+                    {formData.imageUrl && (
+                      <div className="mt-4 relative">
+                        <img 
+                          src={formData.imageUrl} 
+                          alt="Preview" 
+                          className="w-full h-48 object-cover rounded-lg"
+                        />
+                        <button
+                          type="button"
+                          onClick={removeImage}
+                          className="absolute top-2 right-2 bg-red-500 text-white rounded-full p-1 hover:bg-red-600"
+                        >
+                          <X className="w-4 h-4" />
+                        </button>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* OR divider */}
+                  <div className="relative my-4">
+                    <div className="absolute inset-0 flex items-center">
+                      <div className="w-full border-t border-gray-300"></div>
+                    </div>
+                    <div className="relative flex justify-center text-sm">
+                      <span className="px-2 bg-white text-gray-500">or use URL</span>
+                    </div>
+                  </div>
+
+                  {/* URL Input Option */}
                   <div className="relative">
                     <ImageIcon className="absolute left-3 top-1/2 -translate-y-1/2 text-muted w-5 h-5" />
                     <input
                       type="url"
                       name="imageUrl"
-                      value={formData.imageUrl}
+                      value={formData.imageFile ? '' : formData.imageUrl}
                       onChange={handleInputChange}
                       placeholder="https://example.com/image.jpg"
-                      className="w-full pl-10 pr-4 py-3 border border-[var(--line)] rounded-lg focus:ring-2 focus:ring-[var(--sky)] focus:border-[var(--sky)] transition-all"
+                      disabled={!!formData.imageFile}
+                      className="w-full pl-10 pr-4 py-3 border border-[var(--line)] rounded-lg focus:ring-2 focus:ring-[var(--sky)] focus:border-[var(--sky)] transition-all disabled:bg-gray-100 disabled:cursor-not-allowed"
                     />
                   </div>
                 </div>
@@ -302,13 +559,16 @@ const EventCreateDashboard: React.FC = () => {
 
             {/* Date & Time */}
             <div className="card p-6">
-              <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
+              <h2 className="text-xl font-semibold mb-2 flex items-center gap-2">
                 <Calendar
                   className="w-5 h-5"
                   style={{ color: "var(--mint)" }}
                 />
                 Date & Time
               </h2>
+              <p className="text-sm text-gray-600 mb-4">
+                📅 Events cannot be scheduled for past dates. End date must be after start date.
+              </p>
 
               <div className="grid md:grid-cols-2 gap-4">
                 <div>
@@ -320,6 +580,7 @@ const EventCreateDashboard: React.FC = () => {
                     name="startDate"
                     value={formData.startDate}
                     onChange={handleInputChange}
+                    min={getCurrentDateTime().currentDate}
                     className="w-full px-4 py-3 border border-[var(--line)] rounded-lg focus:ring-2 focus:ring-[var(--sky)] focus:border-[var(--sky)] transition-all"
                   />
                 </div>
@@ -349,6 +610,7 @@ const EventCreateDashboard: React.FC = () => {
                     name="endDate"
                     value={formData.endDate}
                     onChange={handleInputChange}
+                    min={formData.startDate || getCurrentDateTime().currentDate}
                     className="w-full px-4 py-3 border border-[var(--line)] rounded-lg focus:ring-2 focus:ring-[var(--sky)] focus:border-[var(--sky)] transition-all"
                   />
                 </div>

@@ -31,7 +31,13 @@ export default function Footer() {
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {/* About */}
           <div>
-            <h3 className="text-2xl font-bold text-gradient mb-4">Enjoyor</h3>
+            <div className="mb-4">
+              <img 
+                src="/logoenjoyor.png" 
+                alt="Enjoyor Logo" 
+                className="h-12 w-auto"
+              />
+            </div>
             <p className="text-sm text-muted">
               Discover and book the best events in your city. From conferences
               to concerts, workshops to festivals.

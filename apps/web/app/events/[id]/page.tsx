@@ -21,6 +21,8 @@ import {
 } from "lucide-react";
 import { Event } from "@/types";
 import { eventAPI } from "@/lib/api";
+import BookingModal from "@/components/events/BookingModal";
+import { useRouter } from "next/navigation";
 
 interface EventDetails extends Event {
   reviews: Array<{
@@ -43,11 +45,13 @@ interface EventDetails extends Event {
 
 export default function EventDetailsPage() {
   const params = useParams();
+  const router = useRouter();
   const eventId = params.id as string;
 
   const [event, setEvent] = useState<EventDetails | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [showBookingModal, setShowBookingModal] = useState(false);
   const [showShareModal, setShowShareModal] = useState(false);
   const [copied, setCopied] = useState(false);
   const [isBookmarked, setIsBookmarked] = useState(false);
@@ -125,6 +129,10 @@ export default function EventDetailsPage() {
   const toggleBookmark = () => {
     setIsBookmarked(!isBookmarked);
     // TODO: Implement actual bookmark API call
+  };
+
+  const handleBookingSuccess = (transactionId: string) => {
+    router.push(`/payment/${transactionId}`);
   };
 
   if (loading) {
@@ -425,6 +433,7 @@ export default function EventDetailsPage() {
                 </div>
 
                 <button
+                  onClick={() => setShowBookingModal(true)}
                   disabled={event.availableSeats === 0}
                   className="w-full btn btn-primary mb-4 disabled:opacity-50"
                 >
@@ -508,6 +517,21 @@ export default function EventDetailsPage() {
             </div>
           </div>
         </div>
+      )}
+
+      {/* Booking Modal */}
+      {event && (
+        <BookingModal
+          event={{
+            id: event.id,
+            name: event.name,
+            price: event.price,
+            availableSeats: event.availableSeats,
+          }}
+          isOpen={showBookingModal}
+          onClose={() => setShowBookingModal(false)}
+          onSuccess={handleBookingSuccess}
+        />
       )}
     </div>
   );

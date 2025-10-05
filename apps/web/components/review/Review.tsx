@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import api from "../../lib/axios"; // your axios/fetch wrapper
 import { Star } from "lucide-react";
+import { useAuth } from "@/contexts/AuthContext";
 
 type UnreviewedEvent = {
   eventId: string;
@@ -15,6 +16,7 @@ type UnreviewedEvent = {
 };
 
 export default function Review() {
+  const { user, token } = useAuth();
   const [events, setEvents] = useState<UnreviewedEvent[]>([]);
   const [ratings, setRatings] = useState<Record<string, number>>({});
   const [comments, setComments] = useState<Record<string, string>>({});
@@ -22,6 +24,12 @@ export default function Review() {
 
   useEffect(() => {
     async function fetchEvents() {
+      // Only fetch if user is authenticated
+      if (!user || !token) {
+        console.log("User not authenticated, cannot fetch unreviewed events");
+        return;
+      }
+
       try {
         const res = await api.get("/reviews");
         console.log(res.data);
@@ -32,7 +40,7 @@ export default function Review() {
       }
     }
     fetchEvents();
-  }, []);
+  }, [user, token]);
 
   const handleRating = (eventId: string, value: number) => {
     setRatings((prev) => ({ ...prev, [eventId]: value }));
@@ -56,12 +64,37 @@ export default function Review() {
     }
   };
 
+  // Show login message if user is not authenticated
+  if (!user || !token) {
+    return (
+      <div className="p-6">
+        <h2 className="text-2xl font-bold mb-6">Review</h2>
+        <Card className="shadow-md rounded-2xl">
+          <CardContent className="p-6 text-center">
+            <p className="text-muted-foreground">
+              Please log in to view and submit reviews for your events.
+            </p>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
   return (
     <div className="p-6">
       <h2 className="text-2xl font-bold mb-6">Review</h2>
 
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {events.map((event) => (
+      {events.length === 0 ? (
+        <Card className="shadow-md rounded-2xl">
+          <CardContent className="p-6 text-center">
+            <p className="text-muted-foreground">
+              No events to review at the moment.
+            </p>
+          </CardContent>
+        </Card>
+      ) : (
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {events.map((event) => (
           <Card key={event.eventId} className="shadow-md rounded-2xl">
             <CardHeader>
               <CardTitle>{event.name}</CardTitle>
@@ -111,8 +144,9 @@ export default function Review() {
               </button>
             </CardContent>
           </Card>
-        ))}
-      </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

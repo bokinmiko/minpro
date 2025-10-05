@@ -3,12 +3,17 @@ import cors from "cors";
 import helmet from "helmet";
 import morgan from "morgan";
 import rateLimit from "express-rate-limit";
+import path from "path";
 import authRoutes from "./routes/authRoutes";
 import eventRoutes from "./routes/eventRoutes";
 import transactionRoutes from "./routes/transaction.router";
 import statsRoutes from "./routes/stats.router";
 import attendeesRoutes from "./routes/attendees.router";
 import reviewRoutes from "./routes/review.router";
+import voucherRoutes from "./routes/voucher.router";
+import organizerRoutes from "./routes/organizer.router";
+import ticketsRoutes from "./routes/tickets.router";
+import adminRoutes from "./routes/admin.router";
 
 const app = express();
 
@@ -37,6 +42,9 @@ app.use(morgan("combined"));
 app.use(express.json({ limit: "10mb" }));
 app.use(express.urlencoded({ extended: true }));
 
+// Static file serving for uploaded payment proofs
+app.use("/uploads", express.static(path.join(__dirname, "../uploads")));
+
 // Health check
 app.get("/health", (req: Request, res: Response) => {
   res.json({ status: "OK", message: "Server is running!" });
@@ -59,6 +67,18 @@ app.use("/api/attendees", attendeesRoutes);
 
 // Review routes
 app.use("/api/reviews", reviewRoutes);
+
+// Voucher routes
+app.use("/api/vouchers", voucherRoutes);
+
+// Organizer routes
+app.use("/api/organizer", organizerRoutes);
+
+// Tickets routes
+app.use("/api/tickets", ticketsRoutes);
+
+// Admin routes
+app.use("/api/admin", adminRoutes);
 
 // Error handling middleware
 app.use((err: Error, req: Request, res: Response, next: NextFunction) => {

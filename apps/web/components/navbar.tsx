@@ -24,14 +24,11 @@ export default function Navbar() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
         {/* Brand */}
         <Link href="/" className="flex items-center gap-2" onClick={closeMenu}>
-          <span className="inline-grid place-items-center h-7 w-7 rounded-full border hairline bg-gradient-to-br from-[var(--mint)] to-[var(--sky)]">
-            <span className="text-xs font-bold text-[var(--foreground)]">
-              E
-            </span>
-          </span>
-          <span className="font-semibold tracking-tight text-gradient">
-            Enjoyor
-          </span>
+          <img 
+            src="/logoenjoyor.png" 
+            alt="Enjoyor Logo" 
+            className="h-8 w-auto"
+          />
         </Link>
 
         {/* Desktop Navigation */}

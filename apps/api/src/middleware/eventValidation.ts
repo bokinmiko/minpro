@@ -1,4 +1,4 @@
-import { body } from "express-validator";
+import { body, check } from "express-validator";
 
 export const createEventValidation = [
   body("name")
@@ -10,8 +10,14 @@ export const createEventValidation = [
     .isLength({ min: 10 })
     .withMessage("Description must be at least 10 characters long"),
   body("price")
-    .isInt({ min: 0 })
-    .withMessage("Price must be a non-negative integer"),
+    .isNumeric({ no_symbols: true })
+    .custom((value) => {
+      const num = Number(value);
+      if (isNaN(num) || num < 0) {
+        throw new Error("Price must be a non-negative number");
+      }
+      return true;
+    }),
   body("startDate")
     .isISO8601()
     .toDate()
@@ -31,8 +37,14 @@ export const createEventValidation = [
       return true;
     }),
   body("totalSeats")
-    .isInt({ min: 1 })
-    .withMessage("Total seats must be at least 1"),
+    .isNumeric({ no_symbols: true })
+    .custom((value) => {
+      const num = Number(value);
+      if (isNaN(num) || num < 1) {
+        throw new Error("Total seats must be at least 1");
+      }
+      return true;
+    }),
   body("location")
     .trim()
     .isLength({ min: 3, max: 200 })
@@ -43,8 +55,58 @@ export const createEventValidation = [
     .withMessage("Category must be between 2 and 50 characters"),
   body("imageUrl")
     .optional()
-    .isURL()
-    .withMessage("Image URL must be a valid URL"),
+    .custom((value) => {
+      if (!value) return true; // Allow empty/undefined
+      
+      // Check if it's a valid URL
+      try {
+        new URL(value);
+        return true;
+      } catch {
+        // If not a URL, check if it's a local file path (starts with /)
+        if (typeof value === 'string' && value.startsWith('/')) {
+          return true;
+        }
+        throw new Error("Image URL must be a valid URL or local file path");
+      }
+    }),
+  body("vouchers")
+    .optional()
+    .isArray()
+    .withMessage("Vouchers must be an array")
+    .custom((vouchers) => {
+      if (vouchers && Array.isArray(vouchers)) {
+        for (const voucher of vouchers) {
+          if (!voucher.code || typeof voucher.code !== 'string' || voucher.code.trim().length < 3) {
+            throw new Error("Voucher code must be at least 3 characters");
+          }
+          if (!voucher.discount || isNaN(parseInt(voucher.discount)) || parseInt(voucher.discount) <= 0) {
+            throw new Error("Voucher discount must be a positive number");
+          }
+          if (!voucher.discountType || !["PERCENTAGE", "FIXED"].includes(voucher.discountType)) {
+            throw new Error("Voucher discount type must be PERCENTAGE or FIXED");
+          }
+          // Validate discount limits
+          if (voucher.discountType === "PERCENTAGE" && parseInt(voucher.discount) > 100) {
+            throw new Error("Percentage discount cannot exceed 100%");
+          }
+          if (!voucher.maxUses || isNaN(parseInt(voucher.maxUses)) || parseInt(voucher.maxUses) <= 0) {
+            throw new Error("Voucher max uses must be a positive number");
+          }
+          if (!voucher.startDate || isNaN(Date.parse(voucher.startDate))) {
+            throw new Error("Voucher start date must be a valid date");
+          }
+          if (!voucher.endDate || isNaN(Date.parse(voucher.endDate))) {
+            throw new Error("Voucher end date must be a valid date");
+          }
+          if (new Date(voucher.endDate) <= new Date(voucher.startDate)) {
+            throw new Error("Voucher end date must be after start date");
+          }
+          // Note: Voucher dates can be in the past, present, or future for flexibility
+        }
+      }
+      return true;
+    }),
 ];
 
 export const updateEventValidation = [

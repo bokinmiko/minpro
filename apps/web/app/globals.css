@@ -33,6 +33,16 @@
   --mint-tint: 150 45% 80% / 0.45;
   --sky-tint: 200 80% 85% / 0.45;
 
+  /* Brand colors for auth components */
+  --sky: 200 100% 50%;
+  --sky-600: 200 100% 40%;
+  --mint: 150 84% 45%;
+  --mint-600: 150 84% 35%;
+
+  /* Fallback colors using standard values */
+  --sky-fallback: 14 165 233; /* sky-500 */
+  --mint-fallback: 34 197 94; /* green-500 */
+
   /* Status pills */
   --avail: 160 84% 39%;
   --limited: 38 92% 50%;
@@ -150,6 +160,42 @@ html, body{
 .bg-banana-tint { background-color: hsl(var(--banana-tint)); }
 .bg-mint-tint   { background-color: hsl(var(--mint-tint)); }
 .bg-sky-tint    { background-color: hsl(var(--sky-tint)); }
+
+/* Brand colors - Force with !important to override any conflicts */
+.text-sky       { color: hsl(var(--sky)) !important; }
+.text-mint      { color: hsl(var(--mint)) !important; }
+.bg-sky         { background-color: hsl(var(--sky)) !important; }
+.bg-mint        { background-color: hsl(var(--mint)) !important; }
+.border-sky     { border-color: hsl(var(--sky)) !important; }
+.border-mint    { border-color: hsl(var(--mint)) !important; }
+.from-sky       { --tw-gradient-from: hsl(var(--sky)) var(--tw-gradient-from-position) !important; }
+.to-mint        { --tw-gradient-to: hsl(var(--mint)) var(--tw-gradient-to-position) !important; }
+.from-mint      { --tw-gradient-from: hsl(var(--mint)) var(--tw-gradient-from-position) !important; }
+.to-sky         { --tw-gradient-to: hsl(var(--sky)) var(--tw-gradient-to-position) !important; }
+
+/* Hover variants */
+.hover\:text-sky:hover     { color: hsl(var(--sky)); }
+.hover\:text-mint:hover    { color: hsl(var(--mint)); }
+.hover\:bg-sky:hover       { background-color: hsl(var(--sky)); }
+.hover\:bg-mint:hover      { background-color: hsl(var(--mint)); }
+.hover\:bg-sky\/10:hover   { background-color: hsl(var(--sky) / 0.1); }
+.hover\:bg-mint\/10:hover  { background-color: hsl(var(--mint) / 0.1); }
+.hover\:from-sky-600:hover { --tw-gradient-from: hsl(var(--sky-600)) var(--tw-gradient-from-position); }
+.hover\:to-mint-600:hover  { --tw-gradient-to: hsl(var(--mint-600)) var(--tw-gradient-to-position); }
+.hover\:from-mint-600:hover { --tw-gradient-from: hsl(var(--mint-600)) var(--tw-gradient-from-position); }
+.hover\:to-sky-600:hover   { --tw-gradient-to: hsl(var(--sky-600)) var(--tw-gradient-to-position); }
+
+/* Focus variants */
+.focus\:border-sky:focus   { border-color: hsl(var(--sky)); }
+.focus\:border-mint:focus  { border-color: hsl(var(--mint)); }
+.focus\:ring-sky\/20:focus { --tw-ring-color: hsl(var(--sky) / 0.2); }
+.focus\:ring-mint\/20:focus { --tw-ring-color: hsl(var(--mint) / 0.2); }
+.focus\:ring-sky\/50:focus { --tw-ring-color: hsl(var(--sky) / 0.5); }
+.focus\:ring-mint\/50:focus { --tw-ring-color: hsl(var(--mint) / 0.5); }
+
+/* Group focus variants */
+.group:focus-within .group-focus-within\:text-sky { color: hsl(var(--sky)); }
+.group:focus-within .group-focus-within\:text-mint { color: hsl(var(--mint)); }
 
 /* Buttons */
 .btn{

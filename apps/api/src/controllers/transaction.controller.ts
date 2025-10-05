@@ -10,7 +10,7 @@ import { generateTransactionEmail } from "../types/templates/transactionStatus";
 export async function createTransaction(req: Request, res: Response) {
   try {
     const userId = req.user?.userId; // from auth middleware
-    const { eventId, ticketCount, pointsUsed, paymentProof } = req.body;
+    const { eventId, ticketCount, pointsUsed, voucherCode } = req.body;
 
     if (!userId) {
       return res.status(401).json({ error: "Unauthorized" });
@@ -27,10 +27,70 @@ export async function createTransaction(req: Request, res: Response) {
       eventId,
       Number(ticketCount),
       Number(pointsUsed) || 0,
-      paymentProof,
+      voucherCode,
     );
 
-    res.status(201).json(transaction);
+    res.status(201).json({
+      message: "Transaction created successfully",
+      transaction,
+    });
+  } catch (err: any) {
+    res.status(400).json({ error: err.message });
+  }
+}
+
+/**
+ * GET /transactions/:id
+ * Get transaction details
+ */
+export async function getTransactionById(req: Request, res: Response) {
+  try {
+    const userId = req.user?.userId;
+    const { id } = req.params;
+
+    if (!userId) {
+      return res.status(401).json({ error: "Unauthorized" });
+    }
+
+    const transaction = await transactionService.getTransactionById(id, userId);
+
+    res.json({
+      message: "Transaction retrieved successfully",
+      transaction,
+    });
+  } catch (err: any) {
+    res.status(400).json({ error: err.message });
+  }
+}
+
+/**
+ * POST /transactions/upload-payment
+ * Upload payment proof
+ */
+export async function uploadPaymentProof(req: Request, res: Response) {
+  try {
+    const userId = req.user?.userId;
+    const { transactionId } = req.body;
+    const file = req.file;
+
+    if (!userId) {
+      return res.status(401).json({ error: "Unauthorized" });
+    }
+
+    if (!file) {
+      return res.status(400).json({ error: "Payment proof file is required" });
+    }
+
+    const transaction = await transactionService.uploadPaymentProof(
+      transactionId,
+      userId,
+      file,
+    );
+
+    res.json({
+      message: "Payment proof uploaded successfully",
+      transaction,
+    });
   } catch (err: any) {
     res.status(400).json({ error: err.message });
   }

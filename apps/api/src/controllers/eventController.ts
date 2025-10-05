@@ -7,8 +7,11 @@ const prisma = new PrismaClient();
 // Create Event (Organizers only)
 export const createEvent = async (req: Request, res: Response) => {
   try {
+    console.log("Create event request body:", JSON.stringify(req.body, null, 2));
+    
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
+      console.log("Validation errors:", errors.array());
       return res.status(400).json({
         message: "Validation failed",
         errors: errors.array(),
@@ -25,40 +28,77 @@ export const createEvent = async (req: Request, res: Response) => {
       location,
       category,
       imageUrl,
+      vouchers = [], // Optional vouchers array
     } = req.body;
 
-    // Create event
-    const event = await prisma.event.create({
-      data: {
-        name,
-        description,
-        price: parseInt(price),
-        startDate: new Date(startDate),
-        endDate: new Date(endDate),
-        totalSeats: parseInt(totalSeats),
-        availableSeats: parseInt(totalSeats), // Initially all seats available
-        location,
-        category,
-        imageUrl,
-        organizerId: req.user!.userId,
-      },
-      include: {
-        organizer: {
-          select: {
-            id: true,
-            name: true,
-            email: true,
-          },
+    // Create event with vouchers using transaction
+    const event = await prisma.$transaction(async (tx) => {
+      // Create the event first
+      const createdEvent = await tx.event.create({
+        data: {
+          name,
+          description,
+          price: parseInt(price),
+          startDate: new Date(startDate),
+          endDate: new Date(endDate),
+          totalSeats: parseInt(totalSeats),
+          availableSeats: parseInt(totalSeats), // Initially all seats available
+          location,
+          category,
+          imageUrl,
+          organizerId: req.user!.userId,
         },
-      },
+      });
+
+      // Create vouchers if provided
+      if (vouchers && vouchers.length > 0) {
+        const voucherData = vouchers.map((voucher: any) => ({
+          eventId: createdEvent.id,
+          code: voucher.code,
+          discount: parseInt(voucher.discount),
+          discountType: voucher.discountType,
+          maxUses: parseInt(voucher.maxUses),
+          startDate: new Date(voucher.startDate),
+          endDate: new Date(voucher.endDate),
+        }));
+
+        await tx.voucher.createMany({
+          data: voucherData,
+        });
+      }
+
+      // Return event with vouchers
+      return tx.event.findUnique({
+        where: { id: createdEvent.id },
+        include: {
+          organizer: {
+            select: {
+              id: true,
+              name: true,
+              email: true,
+            },
+          },
+          vouchers: true,
+        },
+      });
     });
 
     res.status(201).json({
       message: "Event created successfully",
       event,
     });
-  } catch (error) {
+  } catch (error: any) {
     console.error("Create event error:", error);
+    
+    // Handle Prisma unique constraint errors
+    if (error.code === 'P2002') {
+      if (error.meta?.target?.includes('code')) {
+        return res.status(400).json({ 
+          message: "Voucher code already exists. Please use a different voucher code." 
+        });
+      }
+    }
+    
     res.status(500).json({ message: "Internal server error" });
   }
 };

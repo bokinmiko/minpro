@@ -1,18 +1,20 @@
 import React, { useState } from "react";
-import { Calendar, DollarSign, BarChart3 } from "lucide-react";
+import { Calendar, DollarSign, BarChart3, CreditCard } from "lucide-react";
 import { OverviewContent } from "./OverviewContent";
 import { EventsContent } from "./EventContent";
 import { TransactionsContent } from "./TransactionContent";
+import { PaymentConfirmationContent } from "./PaymentConfirmationContent";
 
 const OrganizerDashboard = () => {
   const [activeTab, setActiveTab] = useState<
-    "overview" | "events" | "transactions"
+    "overview" | "events" | "transactions" | "payment-confirmation"
   >("overview");
 
   const tabs = [
     { id: "overview", name: "Overview", icon: BarChart3 },
     { id: "events", name: "Events", icon: Calendar },
     { id: "transactions", name: "Transactions", icon: DollarSign },
+    { id: "payment-confirmation", name: "Payment Confirmation", icon: CreditCard },
   ] as const;
 
   return (
@@ -56,6 +58,7 @@ const OrganizerDashboard = () => {
           {activeTab === "overview" && <OverviewContent />}
           {activeTab === "events" && <EventsContent />}
           {activeTab === "transactions" && <TransactionsContent />}
+          {activeTab === "payment-confirmation" && <PaymentConfirmationContent />}
         </div>
       </div>
     </div>

@@ -19,9 +19,13 @@ import {
   Star,
   Users,
   TrendingUp,
+  Ticket,
+  MapPin,
+  Clock,
+  QrCode,
 } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
-import { apiClient } from "@/lib/api";
+import { apiClient, ticketsAPI } from "@/lib/api";
 
 const UserProfileManagement = () => {
   const { user: authUser, logout } = useAuth();
@@ -42,6 +46,9 @@ const UserProfileManagement = () => {
     new: false,
     confirm: false,
   });
+  const [tickets, setTickets] = useState<any[]>([]);
+  const [ticketsLoading, setTicketsLoading] = useState(false);
+  const [ticketsLoaded, setTicketsLoaded] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -49,6 +56,14 @@ const UserProfileManagement = () => {
   useEffect(() => {
     fetchProfile();
   }, []);
+
+  // Reset tickets state when tab changes away from tickets
+  useEffect(() => {
+    if (activeTab !== "tickets") {
+      setTicketsLoaded(false);
+      setTickets([]);
+    }
+  }, [activeTab]);
 
   const fetchProfile = async () => {
     try {
@@ -63,6 +78,32 @@ const UserProfileManagement = () => {
       setLoading(false);
     }
   };
+
+  const fetchTickets = React.useCallback(async () => {
+    if (ticketsLoading) return; // Prevent multiple calls
+    
+    try {
+      setTicketsLoading(true);
+      setMessage({ type: "", text: "" }); // Clear any previous errors
+      console.log("Fetching tickets..."); // Debug log
+      
+      const response = await ticketsAPI.getMyTickets();
+      console.log("Tickets response:", response); // Debug log
+      
+      setTickets(response.tickets || []);
+      setTicketsLoaded(true);
+    } catch (error: any) {
+      console.error("Tickets fetch error:", error);
+      setMessage({ 
+        type: "error", 
+        text: error.message || "Failed to load tickets. Please try again." 
+      });
+      setTickets([]); // Clear tickets on error
+      setTicketsLoaded(false);
+    } finally {
+      setTicketsLoading(false);
+    }
+  }, []); // Remove ticketsLoading from dependencies
 
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
@@ -507,8 +548,171 @@ const UserProfileManagement = () => {
     </div>
   );
 
+  const TicketsContent = () => {
+    // Load tickets when tickets tab is opened
+    React.useEffect(() => {
+      if (activeTab === "tickets" && !ticketsLoaded && !ticketsLoading && user) {
+        console.log("Loading tickets for activeTab:", activeTab); // Debug log
+        fetchTickets();
+      }
+    }, [activeTab, ticketsLoaded, ticketsLoading, user, fetchTickets]);
+
+    if (ticketsLoading) {
+      return (
+        <div className="flex items-center justify-center py-12">
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-sky-500"></div>
+        </div>
+      );
+    }
+
+    // Show error state if there's an error
+    if (message.type === "error" && message.text.includes("tickets")) {
+      return (
+        <div className="text-center py-12">
+          <AlertCircle className="w-16 h-16 text-rose mx-auto mb-4" />
+          <h3 className="text-xl font-semibold mb-2">Failed to Load Tickets</h3>
+          <p className="text-muted mb-6">
+            {message.text}
+          </p>
+          <button 
+            onClick={fetchTickets}
+            disabled={ticketsLoading}
+            className="btn btn-primary"
+          >
+            {ticketsLoading ? "Loading..." : "Try Again"}
+          </button>
+        </div>
+      );
+    }
+
+    if (tickets.length === 0 && !ticketsLoading) {
+      return (
+        <div className="text-center py-12">
+          <Ticket className="w-16 h-16 text-muted mx-auto mb-4" />
+          <h3 className="text-xl font-semibold mb-2">No Tickets Yet</h3>
+          <p className="text-muted mb-6">
+            You haven't purchased any tickets yet. Explore our events to get started!
+          </p>
+          <a href="/" className="btn btn-primary">
+            Browse Events
+          </a>
+        </div>
+      );
+    }
+
+    return (
+      <div className="space-y-6">
+        <div className="flex items-center justify-between">
+          <h2 className="text-2xl font-bold">My Tickets</h2>
+          <div className="text-sm text-muted">
+            {tickets.length} ticket{tickets.length !== 1 ? 's' : ''}
+          </div>
+        </div>
+
+        <div className="grid gap-6">
+          {tickets.map((ticket) => (
+            <div key={ticket.id} className="card p-6 hover:shadow-lg transition-shadow">
+              <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between mb-4">
+                <div className="flex-1 mb-4 lg:mb-0">
+                  <h3 className="text-xl font-semibold mb-2">{ticket.event.name}</h3>
+                  
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm text-muted">
+                    <div className="flex items-center gap-2">
+                      <Calendar className="w-4 h-4" />
+                      <div>
+                        <div>{new Date(ticket.event.startDate).toLocaleDateString('en-US', {
+                          weekday: 'short',
+                          year: 'numeric',
+                          month: 'short',
+                          day: 'numeric'
+                        })}</div>
+                        <div>{new Date(ticket.event.startDate).toLocaleTimeString('en-US', {
+                          hour: '2-digit', 
+                          minute:'2-digit'
+                        })}</div>
+                      </div>
+                    </div>
+                    
+                    <div className="flex items-center gap-2">
+                      <MapPin className="w-4 h-4" />
+                      <span>{ticket.event.location}</span>
+                    </div>
+                    
+                    <div className="flex items-center gap-2">
+                      <Clock className="w-4 h-4" />
+                      <span>
+                        {ticket.transaction.status === 'CONFIRMED' ? 'Valid' : 'Pending'}
+                      </span>
+                    </div>
+                  </div>
+                  
+                  {ticket.event.description && (
+                    <p className="text-muted mt-3 text-sm">
+                      {ticket.event.description}
+                    </p>
+                  )}
+                </div>
+
+                <div className="lg:ml-6 text-center flex-shrink-0">
+                  <div className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium mb-3 ${
+                    ticket.status === 'ACTIVE' 
+                      ? 'bg-mint-tint text-mint' 
+                      : 'bg-gray-100 text-gray-600'
+                  }`}>
+                    {ticket.status}
+                  </div>
+                  
+                  <div className="bg-gray-100 p-3 rounded-lg inline-block">
+                    <QrCode className="w-12 h-12 text-gray-600 mx-auto mb-2" />
+                    <div className="text-xs font-mono text-gray-600 break-all max-w-[120px]">
+                      {ticket.ticketCode}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="border-t pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm text-muted">
+                <div>
+                  Purchased: {new Date(ticket.transaction.createdAt).toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric'
+                  })}
+                </div>
+                <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+                  <span className={`inline-flex items-center px-2 py-1 rounded text-xs w-fit ${
+                    ticket.transaction.status === 'CONFIRMED' 
+                      ? 'bg-mint-tint text-mint' 
+                      : 'bg-yellow-100 text-yellow-800'
+                  }`}>
+                    {ticket.transaction.status === 'CONFIRMED' ? 'Paid' : 'Pending Payment'}
+                  </span>
+                  
+                  {ticket.status === 'ACTIVE' && (
+                    <button 
+                      className="text-sky hover:text-sky-600 font-medium text-left sm:text-right"
+                      onClick={() => {
+                        // Copy ticket code to clipboard
+                        navigator.clipboard.writeText(ticket.ticketCode);
+                        setMessage({ type: "success", text: "Ticket code copied to clipboard!" });
+                        setTimeout(() => setMessage({ type: "", text: "" }), 3000);
+                      }}
+                    >
+                      Copy Ticket Code
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  };
+
   const tabs = [
     { id: "profile", name: "Profile", icon: User },
+    ...(user?.role === "CUSTOMER" ? [{ id: "tickets", name: "My Tickets", icon: Ticket }] : []),
     { id: "security", name: "Security", icon: Shield },
     { id: "referrals", name: "Referrals", icon: Gift },
   ];
@@ -565,6 +769,7 @@ const UserProfileManagement = () => {
 
           <div className="lg:col-span-3">
             {activeTab === "profile" && <ProfileContent />}
+            {activeTab === "tickets" && <TicketsContent />}
             {activeTab === "security" && <SecurityContent />}
             {activeTab === "referrals" && <ReferralsContent />}
           </div>
