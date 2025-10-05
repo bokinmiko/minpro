@@ -44,9 +44,9 @@ logs/
 
 # Uploads (keep structure but ignore files)
 apps/api/uploads/*/*
-!apps/api/uploads/.gitkeep
+!apps/api/uploads/**/.gitkeep
 apps/web/public/uploads/*/*
-!apps/web/public/uploads/.gitkeep
+!apps/web/public/uploads/**/.gitkeep
 
 # Debug files
 debug-*.js
